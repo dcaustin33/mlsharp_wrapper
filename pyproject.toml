@@ -1,0 +1,35 @@
+[project]
+name = "mlsharp-wrapper"
+version = "0.1.0"
+description = "Python wrapper for Apple's ml-sharp (single-image to 3D Gaussian Splat)"
+readme = "README.md"
+authors = [
+    { name = "dcaustin33", email = "dcaustin33@gmail.com" }
+]
+requires-python = ">=3.11"
+dependencies = [
+    "sharp @ git+https://github.com/apple/ml-sharp.git",
+    "click>=8.0",
+    "torch>=2.0",
+    "pillow>=9.0",
+]
+
+[project.optional-dependencies]
+spz = ["spz @ git+https://github.com/nianticlabs/spz.git"]
+dev = ["pytest>=7.0", "pytest-timeout>=2.0"]
+
+[project.scripts]
+mlsharp = "mlsharp_wrapper.cli:main"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.metadata]
+allow-direct-references = true
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/mlsharp_wrapper"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
